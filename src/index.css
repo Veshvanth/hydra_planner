@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #F2F6F7;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #E6EFF1;
+  --text-primary: #1C2730;
+  --text-muted: #5C6D78;
+  --accent: #4A7B82;
+  --accent-soft: #DCE9EB;
+  --border: #D9E4E7;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces', 'Lora', Georgia, serif;
+
+  color-scheme: light;
+  accent-color: var(--accent);
+  scrollbar-color: var(--border) transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .planner-card,
+  .planner-surface {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+}
+
+.font-serif-soft {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+.planner-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 30, 0.03), 0 6px 18px rgba(15, 23, 30, 0.025);
+}
+
+.planner-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.planner-input {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 40px;
+}
+
+.planner-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.78;
+}
+
+.planner-btn {
+  min-height: 36px;
+  min-width: 36px;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@media (forced-colors: active) {
+  .planner-card,
+  .planner-subtle,
+  .planner-input {
+    border: 1px solid CanvasText;
+  }
+}
